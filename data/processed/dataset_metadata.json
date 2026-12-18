@@ -1,0 +1,86 @@
+{
+  "created_at": "2026-12-18T15:29:11.206542+00:00",
+  "source_name": "synthetic",
+  "strategy": "non_iid",
+  "random_seed": 42,
+  "test_size": 0.2,
+  "label_column": "Label",
+  "num_features": 19,
+  "feature_names": [
+    "Destination Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "FIN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count"
+  ],
+  "cleaning_report": {
+    "rows_before": 6000,
+    "dropped_identifier_columns": [],
+    "rows_removed_missing_label": 0,
+    "dropped_empty_columns": [],
+    "rows_with_infinite_values": 0,
+    "rows_removed_invalid_values": 0,
+    "rows_removed_duplicates": 0,
+    "rows_after": 6000
+  },
+  "global_test_rows": 1200,
+  "global_test_classes": {
+    "benign": 840,
+    "attack": 360
+  },
+  "clients": {
+    "college_a": {
+      "display_name": "College A",
+      "train_rows": 1560,
+      "test_rows": 390,
+      "train_classes": {
+        "benign": 1344,
+        "attack": 216
+      },
+      "test_classes": {
+        "benign": 336,
+        "attack": 54
+      }
+    },
+    "college_b": {
+      "display_name": "College B",
+      "train_rows": 1632,
+      "test_rows": 408,
+      "train_classes": {
+        "benign": 840,
+        "attack": 792
+      },
+      "test_classes": {
+        "benign": 210,
+        "attack": 198
+      }
+    },
+    "org_c": {
+      "display_name": "Organization C",
+      "train_rows": 1608,
+      "test_rows": 402,
+      "train_classes": {
+        "benign": 1176,
+        "attack": 432
+      },
+      "test_classes": {
+        "benign": 294,
+        "attack": 108
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+"""Backend package: database, data handling, preprocessing and application services."""

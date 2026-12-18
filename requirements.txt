@@ -1,0 +1,25 @@
+# FedShield - pinned dependencies (Python 3.11, Windows 10/11)
+# Install with:  pip install -r requirements.txt
+
+# --- Core data science ---
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+joblib==1.4.2
+
+# --- Deep learning (CPU build from PyPI on Windows) ---
+torch==2.3.1
+
+# --- Federated learning (core only, no Ray/simulation extra) ---
+flwr==1.9.0
+
+# --- Visualization and dashboard ---
+streamlit==1.36.0
+plotly==5.22.0
+matplotlib==3.9.0
+
+# --- Configuration ---
+python-dotenv==1.0.1
+
+# --- Testing ---
+pytest==8.2.2

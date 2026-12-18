@@ -1,0 +1,1 @@
+"""Frontend package: Streamlit dashboard (app, pages and components)."""

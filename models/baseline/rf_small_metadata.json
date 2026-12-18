@@ -1,0 +1,85 @@
+{
+  "format_version": 1,
+  "model_type": "random_forest",
+  "model_file": "rf_small.joblib",
+  "class_names": [
+    "BENIGN",
+    "ATTACK"
+  ],
+  "label_column": "Label",
+  "num_features": 19,
+  "feature_names": [
+    "Destination Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "FIN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count"
+  ],
+  "hyperparameters": {
+    "n_estimators": 50,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "random_state": 7,
+    "max_depth": 20,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1
+  },
+  "training_info": {
+    "num_train_samples": 4800,
+    "num_features": 19,
+    "class_counts": {
+      "BENIGN": 3360,
+      "ATTACK": 1440
+    },
+    "training_seconds": 0.139,
+    "trained_at": "2026-12-18T15:20:02.862814+00:00",
+    "sklearn_version": "1.5.1",
+    "dataset": {
+      "dataset_name": "synthetic_traffic.csv",
+      "dataset_path": "data/sample/synthetic_traffic.csv",
+      "source": "synthetic",
+      "label_column": "Label",
+      "test_size": 0.2,
+      "random_seed": 7,
+      "rows_before_cleaning": 6000,
+      "rows_after_cleaning": 6000,
+      "num_features": 19,
+      "train_rows": 4800,
+      "test_rows": 1200,
+      "train_class_counts": {
+        "BENIGN": 3360,
+        "ATTACK": 1440
+      },
+      "test_class_counts": {
+        "BENIGN": 840,
+        "ATTACK": 360
+      },
+      "test_fingerprint": "14326906825235662600",
+      "cleaning_report": {
+        "rows_before": 6000,
+        "dropped_identifier_columns": [],
+        "rows_removed_missing_label": 0,
+        "dropped_empty_columns": [],
+        "rows_with_infinite_values": 0,
+        "rows_removed_invalid_values": 0,
+        "rows_removed_duplicates": 0,
+        "rows_after": 6000
+      }
+    }
+  },
+  "saved_at": "2026-12-18T15:20:02.929549+00:00"
+}

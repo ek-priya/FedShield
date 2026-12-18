@@ -1,0 +1,201 @@
+row,prediction,prediction_code,attack_probability,confidence_percent,status
+1,ATTACK,1,1.0,100.0,Malicious traffic detected
+2,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+3,ATTACK,1,1.0,100.0,Malicious traffic detected
+4,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+5,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+6,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+7,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+8,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+9,BENIGN,0,0.09,91.0,Normal traffic - no threat detected
+10,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+11,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+12,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+13,ATTACK,1,1.0,100.0,Malicious traffic detected
+14,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+15,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+16,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+17,BENIGN,0,0.09,91.0,Normal traffic - no threat detected
+18,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+19,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+20,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+21,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+22,ATTACK,1,1.0,100.0,Malicious traffic detected
+23,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+24,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+25,ATTACK,1,0.95,95.0,Malicious traffic detected
+26,ATTACK,1,0.99,99.0,Malicious traffic detected
+27,ATTACK,1,1.0,100.0,Malicious traffic detected
+28,ATTACK,1,1.0,100.0,Malicious traffic detected
+29,ATTACK,1,1.0,100.0,Malicious traffic detected
+30,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+31,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+32,BENIGN,0,0.08,92.0,Normal traffic - no threat detected
+33,ATTACK,1,1.0,100.0,Malicious traffic detected
+34,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+35,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+36,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+37,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+38,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+39,ATTACK,1,1.0,100.0,Malicious traffic detected
+40,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+41,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+42,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+43,ATTACK,1,1.0,100.0,Malicious traffic detected
+44,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+45,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+46,ATTACK,1,1.0,100.0,Malicious traffic detected
+47,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+48,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+49,BENIGN,0,0.06,94.0,Normal traffic - no threat detected
+50,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+51,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+52,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+53,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+54,ATTACK,1,1.0,100.0,Malicious traffic detected
+55,BENIGN,0,0.1,90.0,Normal traffic - no threat detected
+56,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+57,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+58,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+59,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+60,ATTACK,1,1.0,100.0,Malicious traffic detected
+61,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+62,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+63,BENIGN,0,0.09,91.0,Normal traffic - no threat detected
+64,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+65,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+66,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+67,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+68,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+69,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+70,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+71,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+72,BENIGN,0,0.43,57.0,Normal traffic - no threat detected
+73,BENIGN,0,0.06,94.0,Normal traffic - no threat detected
+74,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+75,BENIGN,0,0.08,92.0,Normal traffic - no threat detected
+76,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+77,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+78,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+79,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+80,BENIGN,0,0.08,92.0,Normal traffic - no threat detected
+81,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+82,ATTACK,1,1.0,100.0,Malicious traffic detected
+83,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+84,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+85,ATTACK,1,1.0,100.0,Malicious traffic detected
+86,BENIGN,0,0.06,94.0,Normal traffic - no threat detected
+87,BENIGN,0,0.09,91.0,Normal traffic - no threat detected
+88,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+89,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+90,BENIGN,0,0.09,91.0,Normal traffic - no threat detected
+91,ATTACK,1,0.94,94.0,Malicious traffic detected
+92,BENIGN,0,0.06,94.0,Normal traffic - no threat detected
+93,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+94,ATTACK,1,0.99,99.0,Malicious traffic detected
+95,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+96,ATTACK,1,1.0,100.0,Malicious traffic detected
+97,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+98,BENIGN,0,0.1,90.0,Normal traffic - no threat detected
+99,ATTACK,1,1.0,100.0,Malicious traffic detected
+100,ATTACK,1,1.0,100.0,Malicious traffic detected
+101,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+102,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+103,ATTACK,1,0.97,97.0,Malicious traffic detected
+104,ATTACK,1,1.0,100.0,Malicious traffic detected
+105,ATTACK,1,1.0,100.0,Malicious traffic detected
+106,ATTACK,1,1.0,100.0,Malicious traffic detected
+107,ATTACK,1,1.0,100.0,Malicious traffic detected
+108,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+109,ATTACK,1,1.0,100.0,Malicious traffic detected
+110,ATTACK,1,0.98,98.0,Malicious traffic detected
+111,BENIGN,0,0.06,94.0,Normal traffic - no threat detected
+112,ATTACK,1,1.0,100.0,Malicious traffic detected
+113,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+114,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+115,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+116,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+117,ATTACK,1,0.97,97.0,Malicious traffic detected
+118,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+119,ATTACK,1,1.0,100.0,Malicious traffic detected
+120,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+121,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+122,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+123,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+124,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+125,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+126,BENIGN,0,0.27,73.0,Normal traffic - no threat detected
+127,ATTACK,1,0.95,95.0,Malicious traffic detected
+128,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+129,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+130,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+131,ATTACK,1,1.0,100.0,Malicious traffic detected
+132,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+133,ATTACK,1,1.0,100.0,Malicious traffic detected
+134,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+135,ATTACK,1,1.0,100.0,Malicious traffic detected
+136,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+137,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+138,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+139,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+140,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+141,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+142,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+143,ATTACK,1,1.0,100.0,Malicious traffic detected
+144,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+145,ATTACK,1,1.0,100.0,Malicious traffic detected
+146,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+147,ATTACK,1,1.0,100.0,Malicious traffic detected
+148,ATTACK,1,1.0,100.0,Malicious traffic detected
+149,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+150,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+151,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+152,ATTACK,1,1.0,100.0,Malicious traffic detected
+153,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+154,BENIGN,0,0.04,96.0,Normal traffic - no threat detected
+155,ATTACK,1,1.0,100.0,Malicious traffic detected
+156,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+157,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+158,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+159,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+160,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+161,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+162,ATTACK,1,0.99,99.0,Malicious traffic detected
+163,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+164,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+165,ATTACK,1,1.0,100.0,Malicious traffic detected
+166,ATTACK,1,1.0,100.0,Malicious traffic detected
+167,ATTACK,1,1.0,100.0,Malicious traffic detected
+168,ATTACK,1,1.0,100.0,Malicious traffic detected
+169,ATTACK,1,1.0,100.0,Malicious traffic detected
+170,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+171,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+172,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+173,ATTACK,1,1.0,100.0,Malicious traffic detected
+174,ATTACK,1,1.0,100.0,Malicious traffic detected
+175,ATTACK,1,1.0,100.0,Malicious traffic detected
+176,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+177,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+178,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+179,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+180,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+181,ATTACK,1,1.0,100.0,Malicious traffic detected
+182,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+183,BENIGN,0,0.07,93.0,Normal traffic - no threat detected
+184,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+185,ATTACK,1,0.99,99.0,Malicious traffic detected
+186,ATTACK,1,1.0,100.0,Malicious traffic detected
+187,BENIGN,0,0.05,95.0,Normal traffic - no threat detected
+188,ATTACK,1,0.99,99.0,Malicious traffic detected
+189,BENIGN,0,0.08,92.0,Normal traffic - no threat detected
+190,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+191,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+192,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+193,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+194,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+195,ATTACK,1,1.0,100.0,Malicious traffic detected
+196,BENIGN,0,0.02,98.0,Normal traffic - no threat detected
+197,BENIGN,0,0.01,99.0,Normal traffic - no threat detected
+198,BENIGN,0,0.03,97.0,Normal traffic - no threat detected
+199,BENIGN,0,0.0,100.0,Normal traffic - no threat detected
+200,ATTACK,1,1.0,100.0,Malicious traffic detected

@@ -1,0 +1,219 @@
+{
+  "model_name": "random_forest",
+  "model_type": "random_forest",
+  "evaluated_at": "2026-12-18T15:20:29.801972+00:00",
+  "dataset": {
+    "dataset_name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX_prepared.csv",
+    "dataset_path": "data/processed/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX_prepared.csv",
+    "source": "user-provided",
+    "label_column": "Label",
+    "test_size": 0.2,
+    "random_seed": 42,
+    "rows_before_cleaning": 223082,
+    "rows_after_cleaning": 223082,
+    "num_features": 79,
+    "train_rows": 178465,
+    "test_rows": 44617,
+    "train_class_counts": {
+      "BENIGN": 76054,
+      "ATTACK": 102411
+    },
+    "test_class_counts": {
+      "BENIGN": 19014,
+      "ATTACK": 25603
+    },
+    "test_fingerprint": "12040431047204506680",
+    "cleaning_report": {
+      "rows_before": 223082,
+      "dropped_identifier_columns": [],
+      "rows_removed_missing_label": 0,
+      "dropped_empty_columns": [],
+      "rows_with_infinite_values": 0,
+      "rows_removed_invalid_values": 0,
+      "rows_removed_duplicates": 0,
+      "rows_after": 223082
+    }
+  },
+  "hyperparameters": {
+    "n_estimators": 100,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "random_state": 42,
+    "max_depth": null,
+    "class_weight": "balanced",
+    "n_jobs": -1
+  },
+  "summary": {
+    "accuracy": 0.9999103480736042,
+    "precision": 0.9999609390258193,
+    "recall": 0.999882826231301,
+    "f1": 0.9999218811030388,
+    "loss": 0.0005563872865175766
+  },
+  "metrics": {
+    "task": "binary",
+    "num_samples": 44617,
+    "class_names": [
+      "BENIGN",
+      "ATTACK"
+    ],
+    "class_counts": {
+      "BENIGN": 19014,
+      "ATTACK": 25603
+    },
+    "accuracy": 0.9999103480736042,
+    "precision": 0.9999609390258193,
+    "recall": 0.999882826231301,
+    "f1": 0.9999218811030388,
+    "loss": 0.0005563872865175766,
+    "balanced_accuracy": 0.9999151167024812,
+    "roc_auc": 0.9999997278229313,
+    "false_positive_rate": 5.259282633848743e-05,
+    "false_negative_rate": 0.00011717376869898059,
+    "confusion_matrix": [
+      [
+        19013,
+        1
+      ],
+      [
+        3,
+        25600
+      ]
+    ],
+    "true_negatives": 19013,
+    "false_positives": 1,
+    "false_negatives": 3,
+    "true_positives": 25600,
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.9998422381152714,
+        "recall": 0.9999474071736615,
+        "f1-score": 0.9998948198790428,
+        "support": 19014.0
+      },
+      "ATTACK": {
+        "precision": 0.9999609390258193,
+        "recall": 0.999882826231301,
+        "f1-score": 0.9999218811030388,
+        "support": 25603.0
+      },
+      "accuracy": 0.9999103480736042,
+      "macro avg": {
+        "precision": 0.9999015885705453,
+        "recall": 0.9999151167024812,
+        "f1-score": 0.9999083504910409,
+        "support": 44617.0
+      },
+      "weighted avg": {
+        "precision": 0.9999103533944869,
+        "recall": 0.9999103480736042,
+        "f1-score": 0.9999103486801268,
+        "support": 44617.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      BENIGN     0.9998    0.9999    0.9999     19014\n      ATTACK     1.0000    0.9999    0.9999     25603\n\n    accuracy                         0.9999     44617\n   macro avg     0.9999    0.9999    0.9999     44617\nweighted avg     0.9999    0.9999    0.9999     44617\n",
+    "notes": []
+  },
+  "top_features": [
+    {
+      "rank": 1,
+      "feature": "Fwd Packet Length Mean",
+      "importance": 0.10092870636968514
+    },
+    {
+      "rank": 2,
+      "feature": "act_data_pkt_fwd",
+      "importance": 0.06793418919220924
+    },
+    {
+      "rank": 3,
+      "feature": "Fwd Packet Length Max",
+      "importance": 0.0539002022088894
+    },
+    {
+      "rank": 4,
+      "feature": "Bwd Packet Length Std",
+      "importance": 0.052379680277865
+    },
+    {
+      "rank": 5,
+      "feature": "Bwd Packet Length Max",
+      "importance": 0.046232917694597954
+    },
+    {
+      "rank": 6,
+      "feature": "Fwd IAT Std",
+      "importance": 0.03993311895102116
+    },
+    {
+      "rank": 7,
+      "feature": "Bwd Packet Length Mean",
+      "importance": 0.03991196295196696
+    },
+    {
+      "rank": 8,
+      "feature": "Avg Bwd Segment Size",
+      "importance": 0.038070860917651654
+    },
+    {
+      "rank": 9,
+      "feature": "Subflow Bwd Bytes",
+      "importance": 0.034254204626422376
+    },
+    {
+      "rank": 10,
+      "feature": "Subflow Fwd Bytes",
+      "importance": 0.0337527892508317
+    },
+    {
+      "rank": 11,
+      "feature": "Total Length of Fwd Packets",
+      "importance": 0.03296334497996698
+    },
+    {
+      "rank": 12,
+      "feature": "Total Backward Packets",
+      "importance": 0.031123077459512906
+    },
+    {
+      "rank": 13,
+      "feature": "Subflow Bwd Packets",
+      "importance": 0.03106700965006678
+    },
+    {
+      "rank": 14,
+      "feature": "Fwd Header Length.1",
+      "importance": 0.030063065223985722
+    },
+    {
+      "rank": 15,
+      "feature": "Avg Fwd Segment Size",
+      "importance": 0.02806409307257741
+    },
+    {
+      "rank": 16,
+      "feature": "Bwd Packet Length Min",
+      "importance": 0.027572943929145742
+    },
+    {
+      "rank": 17,
+      "feature": "Total Fwd Packets",
+      "importance": 0.02601502290592963
+    },
+    {
+      "rank": 18,
+      "feature": "Fwd Header Length",
+      "importance": 0.025326022900843605
+    },
+    {
+      "rank": 19,
+      "feature": "Init_Win_bytes_forward",
+      "importance": 0.02436873047457309
+    },
+    {
+      "rank": 20,
+      "feature": "Bwd Header Length",
+      "importance": 0.021951531749169872
+    }
+  ]
+}

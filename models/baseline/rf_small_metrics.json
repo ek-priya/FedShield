@@ -1,0 +1,214 @@
+{
+  "model_name": "rf_small",
+  "model_type": "random_forest",
+  "evaluated_at": "2026-12-18T15:20:02.929549+00:00",
+  "dataset": {
+    "dataset_name": "synthetic_traffic.csv",
+    "dataset_path": "data/sample/synthetic_traffic.csv",
+    "source": "synthetic",
+    "label_column": "Label",
+    "test_size": 0.2,
+    "random_seed": 7,
+    "rows_before_cleaning": 6000,
+    "rows_after_cleaning": 6000,
+    "num_features": 19,
+    "train_rows": 4800,
+    "test_rows": 1200,
+    "train_class_counts": {
+      "BENIGN": 3360,
+      "ATTACK": 1440
+    },
+    "test_class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "test_fingerprint": "14326906825235662600",
+    "cleaning_report": {
+      "rows_before": 6000,
+      "dropped_identifier_columns": [],
+      "rows_removed_missing_label": 0,
+      "dropped_empty_columns": [],
+      "rows_with_infinite_values": 0,
+      "rows_removed_invalid_values": 0,
+      "rows_removed_duplicates": 0,
+      "rows_after": 6000
+    }
+  },
+  "hyperparameters": {
+    "n_estimators": 50,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "random_state": 7,
+    "max_depth": 20,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1
+  },
+  "summary": {
+    "accuracy": 0.9858333333333333,
+    "precision": 1.0,
+    "recall": 0.9527777777777777,
+    "f1": 0.9758179231863442,
+    "loss": 0.10308359726273418
+  },
+  "metrics": {
+    "task": "binary",
+    "num_samples": 1200,
+    "class_names": [
+      "BENIGN",
+      "ATTACK"
+    ],
+    "class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "accuracy": 0.9858333333333333,
+    "precision": 1.0,
+    "recall": 0.9527777777777777,
+    "f1": 0.9758179231863442,
+    "loss": 0.10308359726273418,
+    "balanced_accuracy": 0.9763888888888889,
+    "roc_auc": 0.9775677910052911,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.04722222222222222,
+    "confusion_matrix": [
+      [
+        840,
+        0
+      ],
+      [
+        17,
+        343
+      ]
+    ],
+    "true_negatives": 840,
+    "false_positives": 0,
+    "false_negatives": 17,
+    "true_positives": 343,
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.9801633605600933,
+        "recall": 1.0,
+        "f1-score": 0.9899823217442546,
+        "support": 840.0
+      },
+      "ATTACK": {
+        "precision": 1.0,
+        "recall": 0.9527777777777777,
+        "f1-score": 0.9758179231863442,
+        "support": 360.0
+      },
+      "accuracy": 0.9858333333333333,
+      "macro avg": {
+        "precision": 0.9900816802800467,
+        "recall": 0.9763888888888889,
+        "f1-score": 0.9829001224652993,
+        "support": 1200.0
+      },
+      "weighted avg": {
+        "precision": 0.9861143523920654,
+        "recall": 0.9858333333333333,
+        "f1-score": 0.9857330021768814,
+        "support": 1200.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      BENIGN     0.9802    1.0000    0.9900       840\n      ATTACK     1.0000    0.9528    0.9758       360\n\n    accuracy                         0.9858      1200\n   macro avg     0.9901    0.9764    0.9829      1200\nweighted avg     0.9861    0.9858    0.9857      1200\n",
+    "notes": []
+  },
+  "top_features": [
+    {
+      "rank": 1,
+      "feature": "Packet Length Std",
+      "importance": 0.2482540057851416
+    },
+    {
+      "rank": 2,
+      "feature": "Total Fwd Packets",
+      "importance": 0.17342255056694722
+    },
+    {
+      "rank": 3,
+      "feature": "Packet Length Mean",
+      "importance": 0.12166481852952168
+    },
+    {
+      "rank": 4,
+      "feature": "Bwd Packet Length Mean",
+      "importance": 0.09955453222585296
+    },
+    {
+      "rank": 5,
+      "feature": "PSH Flag Count",
+      "importance": 0.06287805106256862
+    },
+    {
+      "rank": 6,
+      "feature": "Fwd Packet Length Mean",
+      "importance": 0.05126392679865665
+    },
+    {
+      "rank": 7,
+      "feature": "ACK Flag Count",
+      "importance": 0.041611120566807026
+    },
+    {
+      "rank": 8,
+      "feature": "Total Length of Bwd Packets",
+      "importance": 0.040953343289047345
+    },
+    {
+      "rank": 9,
+      "feature": "Total Backward Packets",
+      "importance": 0.038880013593327496
+    },
+    {
+      "rank": 10,
+      "feature": "SYN Flag Count",
+      "importance": 0.0329206340454828
+    },
+    {
+      "rank": 11,
+      "feature": "Total Length of Fwd Packets",
+      "importance": 0.028151100906736542
+    },
+    {
+      "rank": 12,
+      "feature": "Flow Duration",
+      "importance": 0.014491112646383314
+    },
+    {
+      "rank": 13,
+      "feature": "Destination Port",
+      "importance": 0.012636496024299686
+    },
+    {
+      "rank": 14,
+      "feature": "Flow IAT Mean",
+      "importance": 0.01118526990371117
+    },
+    {
+      "rank": 15,
+      "feature": "Flow Packets/s",
+      "importance": 0.008838680817138251
+    },
+    {
+      "rank": 16,
+      "feature": "Flow Bytes/s",
+      "importance": 0.006950019052195437
+    },
+    {
+      "rank": 17,
+      "feature": "RST Flag Count",
+      "importance": 0.003028380853168628
+    },
+    {
+      "rank": 18,
+      "feature": "Protocol",
+      "importance": 0.001796672054451375
+    },
+    {
+      "rank": 19,
+      "feature": "FIN Flag Count",
+      "importance": 0.0015192712785621941
+    }
+  ]
+}
