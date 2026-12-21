@@ -333,3 +333,21 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
 - evaluate_model.evaluate_binary_classifier(y_true, y_pred, y_proba) is model-agnostic and will be reused
   for the MLP. Its result includes the spec keys accuracy, precision, recall, f1, loss.
 - Prepared CICIDS2017 file: data/processed/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX_prepared.csv
+
+## 17. Phase 4 Addendum (PyTorch MLP)
+
+- Files: machine_learning/mlp_model.py, mlp_utils.py, train_mlp.py, evaluate_mlp.py.
+- MLPClassifier(input_dim, hidden_dims=(128, 64, 32), dropout=0.2): Linear+ReLU+Dropout blocks, ONE output logit.
+  forward(x[batch, input_dim]) -> logits of shape (batch,). No sigmoid/softmax inside the model. No BatchNorm,
+  so state_dict() contains only trainable parameters.
+- Loss BCEWithLogitsLoss (optional pos_weight), optimizer Adam, P(ATTACK) = sigmoid(logit), default threshold 0.5.
+  This replaces the CrossEntropyLoss / num_classes interface of section 9 (binary task only).
+- Federated parameter exchange: mlp_utils.get_model_parameters(model) -> list[np.ndarray] (float32, order of
+  model.named_parameters() == state_dict order); set_model_parameters(model, params) validates count, shape,
+  dtype and finiteness BEFORE changing the model. These lists are Flower NDArrays.
+- Local training: train_mlp.train_mlp(model, X, y, config) is used by both standalone training and (Phase 5)
+  Flower clients. It returns num_samples and the per-epoch loss history.
+- Artifacts (name must start with "mlp", default "mlp_baseline") in models/baseline/:
+  <name>.pt (state_dict only), <name>_metadata.json, <name>_history.json, <name>_metrics.json,
+  <name>_preprocessor.joblib, <name>_feature_names.json. Plots in reports/.
+- The held-out test split is the same as for the Random Forest (same split function, seed and test size).

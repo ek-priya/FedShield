@@ -1,0 +1,121 @@
+{
+  "model_version": 1,
+  "model_type": "mlp",
+  "architecture": {
+    "architecture": "mlp_binary_logit",
+    "input_dim": 19,
+    "hidden_dims": [
+      64,
+      32
+    ],
+    "dropout": 0.3,
+    "output_dim": 1
+  },
+  "input_dim": 19,
+  "num_features": 19,
+  "feature_names": [
+    "Destination Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "FIN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count"
+  ],
+  "class_names": [
+    "BENIGN",
+    "ATTACK"
+  ],
+  "label_encoding": {
+    "0": "BENIGN",
+    "1": "ATTACK"
+  },
+  "output": "one logit per record; P(ATTACK) = sigmoid(logit)",
+  "parameter_names": [
+    "network.0.weight",
+    "network.0.bias",
+    "network.3.weight",
+    "network.3.bias",
+    "network.6.weight",
+    "network.6.bias"
+  ],
+  "parameter_shapes": [
+    [
+      64,
+      19
+    ],
+    [
+      64
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      32
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1
+    ]
+  ],
+  "num_parameters": 3393,
+  "training_config": {
+    "epochs": 10,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0,
+    "use_pos_weight": true,
+    "random_seed": 7,
+    "pos_weight": 2.3333333333333335,
+    "device": "cpu",
+    "training_seconds": 1.981,
+    "final_train_loss": 0.22929171643875262
+  },
+  "dataset_info": {
+    "dataset_name": "synthetic_traffic.csv",
+    "dataset_path": "data/sample/synthetic_traffic.csv",
+    "source": "synthetic",
+    "label_column": "Label",
+    "test_size": 0.2,
+    "random_seed": 7,
+    "validation_fraction": 0.1,
+    "rows_before_cleaning": 6000,
+    "rows_after_cleaning": 6000,
+    "num_features": 19,
+    "fit_rows": 4320,
+    "validation_rows": 480,
+    "test_rows": 1200,
+    "fit_class_counts": {
+      "BENIGN": 3024,
+      "ATTACK": 1296
+    },
+    "test_class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "test_fingerprint": "14326906825235662600"
+  },
+  "extra": {
+    "preprocessor_file": "mlp_small_preprocessor.joblib",
+    "threshold_default": 0.5
+  },
+  "torch_version": "2.3.1+cpu",
+  "saved_at": "2026-12-21T15:23:17.062294+00:00",
+  "model_file": "mlp_small.pt"
+}

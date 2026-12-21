@@ -1,0 +1,117 @@
+{
+  "model_name": "mlp_small",
+  "model_type": "mlp",
+  "evaluated_at": "2026-12-21T15:23:17.148407+00:00",
+  "threshold": 0.5,
+  "dataset": {
+    "dataset_name": "synthetic_traffic.csv",
+    "dataset_path": "data/sample/synthetic_traffic.csv",
+    "source": "synthetic",
+    "label_column": "Label",
+    "test_size": 0.2,
+    "random_seed": 7,
+    "validation_fraction": 0.1,
+    "rows_before_cleaning": 6000,
+    "rows_after_cleaning": 6000,
+    "num_features": 19,
+    "fit_rows": 4320,
+    "validation_rows": 480,
+    "test_rows": 1200,
+    "fit_class_counts": {
+      "BENIGN": 3024,
+      "ATTACK": 1296
+    },
+    "test_class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "test_fingerprint": "14326906825235662600"
+  },
+  "training_config": {
+    "epochs": 10,
+    "batch_size": 128,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0,
+    "use_pos_weight": true,
+    "random_seed": 7
+  },
+  "summary": {
+    "accuracy": 0.9766666666666667,
+    "precision": 0.9662921348314607,
+    "recall": 0.9555555555555556,
+    "f1": 0.9608938547486033,
+    "loss": 0.11464057613077525
+  },
+  "metrics": {
+    "task": "binary",
+    "num_samples": 1200,
+    "class_names": [
+      "BENIGN",
+      "ATTACK"
+    ],
+    "class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "accuracy": 0.9766666666666667,
+    "precision": 0.9662921348314607,
+    "recall": 0.9555555555555556,
+    "f1": 0.9608938547486033,
+    "loss": 0.11464057613077525,
+    "balanced_accuracy": 0.9706349206349207,
+    "roc_auc": 0.9795006613756614,
+    "false_positive_rate": 0.014285714285714285,
+    "false_negative_rate": 0.044444444444444446,
+    "confusion_matrix": [
+      [
+        828,
+        12
+      ],
+      [
+        16,
+        344
+      ]
+    ],
+    "true_negatives": 828,
+    "false_positives": 12,
+    "false_negatives": 16,
+    "true_positives": 344,
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.981042654028436,
+        "recall": 0.9857142857142858,
+        "f1-score": 0.9833729216152018,
+        "support": 840.0
+      },
+      "ATTACK": {
+        "precision": 0.9662921348314607,
+        "recall": 0.9555555555555556,
+        "f1-score": 0.9608938547486033,
+        "support": 360.0
+      },
+      "accuracy": 0.9766666666666667,
+      "macro avg": {
+        "precision": 0.9736673944299483,
+        "recall": 0.9706349206349207,
+        "f1-score": 0.9721333881819025,
+        "support": 1200.0
+      },
+      "weighted avg": {
+        "precision": 0.9766174982693434,
+        "recall": 0.9766666666666667,
+        "f1-score": 0.9766292015552224,
+        "support": 1200.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      BENIGN     0.9810    0.9857    0.9834       840\n      ATTACK     0.9663    0.9556    0.9609       360\n\n    accuracy                         0.9767      1200\n   macro avg     0.9737    0.9706    0.9721      1200\nweighted avg     0.9766    0.9767    0.9766      1200\n",
+    "notes": [],
+    "threshold": 0.5,
+    "inference": {
+      "device": "cpu",
+      "batch_records": 1200,
+      "batch_ms_per_record": 0.0010333333436089258,
+      "single_record_samples": 200,
+      "single_ms_per_record": 0.27564199990592897
+    }
+  }
+}

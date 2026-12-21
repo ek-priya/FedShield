@@ -147,7 +147,7 @@ _PREPROCESSING_CONFIG = {
 }
 
 _MODEL_CONFIG = {
-    "hidden_dims": (64, 32),
+    "hidden_dims": (128, 64, 32),
     "dropout": 0.2,
     # input_dim and num_classes are known only after preprocessing
 }
