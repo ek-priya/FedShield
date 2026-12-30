@@ -351,3 +351,17 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
   <name>.pt (state_dict only), <name>_metadata.json, <name>_history.json, <name>_metrics.json,
   <name>_preprocessor.joblib, <name>_feature_names.json. Plots in reports/.
 - The held-out test split is the same as for the Random Forest (same split function, seed and test size).
+
+## 18. Phase 5 Addendum (Flower + FedAvg)
+
+- Files: federated_learning/model_utils.py, strategy.py, client.py, server.py, training_manager.py.
+- federated_learning may import backend.preprocessing and backend.dataset_manager (data layer only).
+- Flower 1.9.0 core API, no Ray. training_manager launches 1 server + 3 client PROCESSES
+  (python -m federated_learning.server / .client) on 127.0.0.1. Logs: logs/federated/<run_id>/.
+- Server: FedAvg subclass (FedShieldFedAvg) that calls Flower's real FedAvg aggregation (weights = local
+  training examples) and only RECORDS results. Server-side evaluation uses data/processed/global_test.csv.
+- Clients read ONLY data/clients/<client_id>/train.csv, scale with the shared preprocessor, and keep 10% of
+  those rows in memory as local validation. Only parameters, sample counts and scalar metrics are sent.
+- Outputs: models/global/global_mlp.pt (+ _metadata.json), models/global/federated_history.json (written only
+  on success), logs/federated/<run_id>/{run_config.json, history.json, server.log, client_<id>.log}.
+- Only one dataset can be "prepared" at a time (dataset_manager build overwrites data/clients/*).
