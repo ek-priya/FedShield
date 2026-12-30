@@ -1,0 +1,63 @@
+/* FedShield dark cybersecurity theme. Selectors target Streamlit 1.36 test ids; they may need small
+   adjustments after a Streamlit upgrade. */
+:root {
+  --fs-bg: #0B1120; --fs-sidebar: #111827; --fs-card: #1E293B; --fs-border: #334155;
+  --fs-primary: #38BDF8; --fs-secondary: #818CF8; --fs-success: #22C55E; --fs-warning: #F59E0B;
+  --fs-critical: #EF4444; --fs-high: #F97316; --fs-text: #F8FAFC; --fs-muted: #94A3B8;
+}
+.stApp { background: var(--fs-bg); color: var(--fs-text); }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] { background: var(--fs-sidebar); border-right: 1px solid #1F2A44; }
+.block-container { padding-top: 2rem; max-width: 1250px; }
+footer { visibility: hidden; }
+
+h1, h2, h3, h4, h5 { color: var(--fs-text); letter-spacing: 0.2px; }
+h2, h3 { border-bottom: 1px solid #1F2A44; padding-bottom: 0.25rem; }
+[data-testid="stCaptionContainer"], .stCaption { color: var(--fs-muted); }
+
+/* Page header and brand */
+.fs-page-header { border-left: 4px solid var(--fs-primary); padding: 0.2rem 0 0.2rem 1rem; margin-bottom: 1.2rem; }
+.fs-page-header h1 { margin: 0; font-size: 1.9rem; border: 0; }
+.fs-page-header p { margin: 0.25rem 0 0 0; color: var(--fs-muted); }
+.fs-brand { display: flex; align-items: center; gap: 1rem; background: linear-gradient(135deg, #1E293B, #111827);
+  border: 1px solid var(--fs-border); border-radius: 14px; padding: 1rem 1.3rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.fs-logo { font-size: 2.4rem; line-height: 1; }
+.fs-brand-title { font-size: 1.5rem; font-weight: 700; color: var(--fs-primary); }
+.fs-brand-sub { color: var(--fs-muted); font-size: 0.95rem; }
+.fs-brand-status { margin-left: auto; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* Metric cards */
+[data-testid="stMetric"] { background: var(--fs-card); border: 1px solid var(--fs-border); border-radius: 12px;
+  padding: 14px 16px; }
+[data-testid="stMetricLabel"] { color: var(--fs-muted); }
+[data-testid="stMetricValue"] { color: var(--fs-text); }
+
+/* Buttons, tabs, expanders, tables */
+.stButton > button, .stDownloadButton > button { border-radius: 8px; border: 1px solid var(--fs-border);
+  background: var(--fs-card); color: var(--fs-text); }
+.stButton > button:hover { border-color: var(--fs-primary); color: var(--fs-primary); }
+.stButton > button[kind="primary"] { background: var(--fs-primary); color: #0B1120; font-weight: 600; border: 0; }
+.stButton > button[kind="primary"]:hover { background: #7DD3FC; color: #0B1120; }
+.stTabs [data-baseweb="tab-list"] { gap: 0.4rem; border-bottom: 1px solid #1F2A44; }
+.stTabs [data-baseweb="tab"] { color: var(--fs-muted); }
+.stTabs [aria-selected="true"] { color: var(--fs-primary); }
+[data-testid="stExpander"] { background: #111B2E; border: 1px solid var(--fs-border); border-radius: 10px; }
+[data-testid="stDataFrame"] { border: 1px solid var(--fs-border); border-radius: 10px; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--fs-border); }
+
+/* Badges */
+.fs-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  border: 1px solid transparent; margin-right: 0.3rem; }
+.fs-info { background: rgba(56,189,248,.15); color: var(--fs-primary); border-color: rgba(56,189,248,.4); }
+.fs-success { background: rgba(34,197,94,.15); color: var(--fs-success); border-color: rgba(34,197,94,.4); }
+.fs-warning { background: rgba(245,158,11,.15); color: var(--fs-warning); border-color: rgba(245,158,11,.4); }
+.fs-high { background: rgba(249,115,22,.15); color: var(--fs-high); border-color: rgba(249,115,22,.4); }
+.fs-critical { background: rgba(239,68,68,.15); color: var(--fs-critical); border-color: rgba(239,68,68,.4); }
+.fs-muted { background: rgba(148,163,184,.12); color: var(--fs-muted); border-color: rgba(148,163,184,.3); }
+
+/* Empty state */
+.fs-empty { text-align: center; padding: 1.6rem 1rem; border: 1px dashed var(--fs-border); border-radius: 12px;
+  background: rgba(30,41,59,.45); margin: 0.6rem 0; }
+.fs-empty-icon { font-size: 1.8rem; }
+.fs-empty h4 { margin: 0.3rem 0; color: var(--fs-text); border: 0; }
+.fs-empty p { margin: 0; color: var(--fs-muted); }
