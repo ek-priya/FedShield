@@ -452,7 +452,7 @@ def main(argv=None) -> int:
             print(f"Database ready: {path}")
             if not args.no_seed:
                 from backend.organization_manager import initialize_default_organizations  # lazy: avoids a cycle
-                result = initialize_default_organizations()
+                result = initialize_default_organizations(db_path=args.db_path)
                 print(f"Default organizations - created: {result['created'] or 'none'}; "
                       f"already present: {result['existing'] or 'none'}")
         info = check_database(args.db_path)
