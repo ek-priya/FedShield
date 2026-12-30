@@ -381,3 +381,15 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
   JSON-serializable experiment record and never raises on training failure (status == "failed").
 - The deep data check reads client files inside the coordinator process. This is a one-laptop simulation
   convenience; only counts are kept. Disable it with --no-deep-check.
+
+  ## 20. Phase 7 Addendum (SQLite)
+  
+- Files: backend/database.py, organization_manager.py, alert_manager.py (alerts + detections),
+  experiment_store.py, tests/test_database.py. Schema version 1 (PRAGMA user_version).
+- Tables: organizations, experiments, training_rounds, detections, alerts. This REPLACES the table list of section 11
+  (datasets, training_runs, round_metrics, model_registry are not created). Table names for organizations/detections/alerts
+  still come from constants.py.
+- Alert severities LOW|MEDIUM|HIGH|CRITICAL and statuses OPEN|ACKNOWLEDGED|RESOLVED are stored upper-case; input is case-insensitive.
+- Experiment statuses are lower-case (created|running|completed|failed), identical to experiment.json.
+- experiment.json stays the source of truth; save_experiment() mirrors every state into SQLite (idempotent upsert).
+- No traffic rows, client datasets or secrets are ever stored in SQLite.

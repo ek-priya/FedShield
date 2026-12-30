@@ -59,6 +59,7 @@ from backend.dataset_manager import (
     load_dataset,
 )
 from backend.preprocessing import DatasetValidationError, get_feature_names, load_preprocessor, transform_dataset
+from backend.experiment_store import sync_experiment_record 
 from config import constants as C
 from config.settings import (
     CICIDS_RAW_DIR,
@@ -190,6 +191,14 @@ def get_experiment_model_path(experiment_id: str) -> Path:
 # ---------------------------------------------------------------------------
 # Experiment records
 # ---------------------------------------------------------------------------
+def _sync_database(record: dict) -> None:
+    """Mirror the record into SQLite (Phase 7). A database problem must never stop training: log only."""
+    try:
+        sync_experiment_record(record)
+    except Exception as exc:  # noqa: BLE001 - JSON stays the source of truth if the database fails
+        logger.warning("Experiment %s could not be saved to the database: %s", record.get("experiment_id"), exc)
+
+
 def save_experiment(record: dict) -> Path:
     """Write the record to its experiment.json (atomic replace). Returns the file path."""
     experiment_id = _check_id(record.get("experiment_id"))
@@ -203,6 +212,7 @@ def save_experiment(record: dict) -> Path:
     except (OSError, TypeError, ValueError) as exc:
         temp.unlink(missing_ok=True)
         raise ExperimentError(f"Could not save experiment {experiment_id}: {exc}") from exc
+    _sync_database(record)
     return path
 
 
