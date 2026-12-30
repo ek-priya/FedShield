@@ -383,7 +383,7 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
   convenience; only counts are kept. Disable it with --no-deep-check.
 
   ## 20. Phase 7 Addendum (SQLite)
-  
+
 - Files: backend/database.py, organization_manager.py, alert_manager.py (alerts + detections),
   experiment_store.py, tests/test_database.py. Schema version 1 (PRAGMA user_version).
 - Tables: organizations, experiments, training_rounds, detections, alerts. This REPLACES the table list of section 11
@@ -393,3 +393,15 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
 - Experiment statuses are lower-case (created|running|completed|failed), identical to experiment.json.
 - experiment.json stays the source of truth; save_experiment() mirrors every state into SQLite (idempotent upsert).
 - No traffic rows, client datasets or secrets are ever stored in SQLite.
+
+## 21. Phase 8 Addendum (services)
+
+- Frontend calls ONLY backend/*_service.py (and may catch backend.service_common.ServiceError). It never imports
+  database, *_manager, machine_learning or federated_learning.
+- Errors: InvalidInputError | NotFoundError | UnavailableError | BusyError | DatabaseServiceError | OperationFailedError,
+  each with .code, .message (project/home paths redacted), .details, .to_dict().
+- Model ids: random_forest:<name> | mlp:<name> | global_mlp | global_mlp:<experiment_id>.
+- Dataset ids: synthetic | cicids2017 | <plain csv file name found in data/sample or data/processed>.
+- Detection = offline analysis of supplied records. Rows are never stored; only label, confidence, org, experiment.
+- Alert severity (alert_service): CRITICAL >= 0.99, HIGH >= 0.90, MEDIUM >= 0.75, else LOW, from the model's attack
+  confidence only (configurable). Benign detections never raise alerts.

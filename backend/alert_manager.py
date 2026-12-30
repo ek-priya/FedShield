@@ -336,3 +336,63 @@ def get_alert_summary(organization=None, *, db_path=None) -> dict:
         by_severity[row["severity"]] += row["n"]
     return {"total": sum(by_status.values()), "open": by_status[ALERT_STATUS_OPEN],
             "by_status": by_status, "by_severity": by_severity}
+
+def get_detection_summary(organization=None, *, db_path=None) -> dict:
+    """Return {'total', 'benign', 'attack', 'attack_percent'} for all detections (or one organization)."""
+    sql, params = "SELECT predicted_class, COUNT(*) AS n FROM detections", ()
+    if organization is not None:
+        org = require_organization(organization, db_path=db_path)
+        sql, params = sql + " WHERE organization_id = ?", (org["id"],)
+    counts = {0: 0, 1: 0}
+    for row in fetch_all(sql + " GROUP BY predicted_class", params, db_path=db_path):
+        counts[row["predicted_class"]] = row["n"]
+    total = counts[0] + counts[1]
+    return {"total": total, "benign": counts[0], "attack": counts[1],
+            "attack_percent": round(100.0 * counts[1] / total, 2) if total else 0.0}
+
+
+def create_detections_bulk(organization, items, experiment_id: Optional[str] = None,
+                           model_type: Optional[str] = None, *, db_path=None) -> list:
+    """Store many detections in ONE transaction. items = [(predicted_class, confidence), ...].
+
+    Returns the new detection IDs in the same order. Nothing is saved if any item is invalid.
+    Only label code and confidence are stored (never traffic data).
+    """
+    if not isinstance(items, (list, tuple)) or not items:
+        raise DetectionError("items must be a non-empty list of (predicted_class, confidence) pairs.")
+    clean = []
+    for position, item in enumerate(items):
+        try:
+            code, confidence = item
+        except (TypeError, ValueError):
+            raise DetectionError(f"Item {position} must be a (predicted_class, confidence) pair.") from None
+        if isinstance(code, bool) or not isinstance(code, Integral) or int(code) not in (0, 1):
+            raise DetectionError(f"Item {position}: predicted_class must be 0 or 1 (got {code!r}).")
+        if (isinstance(confidence, bool) or not isinstance(confidence, Real)
+                or not math.isfinite(float(confidence)) or not 0.0 <= float(confidence) <= 1.0):
+            raise DetectionError(f"Item {position}: confidence must be between 0 and 1 (got {confidence!r}).")
+        clean.append((int(code), float(confidence)))
+    if model_type is not None:
+        model_type = _clean_text(model_type, "model_type", 50, DetectionError)
+    if experiment_id is not None:
+        experiment_id = _clean_text(experiment_id, "experiment_id", 64, DetectionError)
+    try:
+        with transaction(db_path) as conn:
+            org = require_organization(organization, conn=conn)
+            if experiment_id is not None and not fetch_one(
+                "SELECT id FROM experiments WHERE experiment_id = ?", (experiment_id,), conn=conn
+            ):
+                raise DetectionError(f"Experiment '{experiment_id}' does not exist in the database.")
+            ids = []
+            for code, confidence in clean:
+                result = execute_query(
+                    "INSERT INTO detections (organization_id, experiment_id, model_type, predicted_class, "
+                    "predicted_label, confidence, detection_status, detected_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (org["id"], experiment_id, model_type, code, CLASS_LABELS[code], confidence,
+                     DETECTION_STATUS_THREAT if code == 1 else DETECTION_STATUS_NORMAL, utc_now()),
+                    conn=conn,
+                )
+                ids.append(result.lastrowid)
+            return ids
+    except DatabaseIntegrityError as exc:
+        raise DetectionError(f"The detections could not be saved: {exc}") from exc
