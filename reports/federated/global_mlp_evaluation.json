@@ -1,0 +1,158 @@
+{
+  "status": "completed",
+  "evaluated_at": "2026-12-30T11:29:28.850277+00:00",
+  "model_path": "models/global/global_mlp.pt",
+  "model_signature": "d82d4a67e9480241",
+  "threshold": 0.5,
+  "metrics": {
+    "task": "binary",
+    "num_samples": 44617,
+    "class_names": [
+      "BENIGN",
+      "ATTACK"
+    ],
+    "class_counts": {
+      "BENIGN": 19014,
+      "ATTACK": 25603
+    },
+    "accuracy": 0.9991707196808391,
+    "precision": 0.9994139709329583,
+    "recall": 0.9991407256962075,
+    "f1": 0.9992773296353444,
+    "loss": 0.004109903336387206,
+    "balanced_accuracy": 0.9991759166505652,
+    "roc_auc": 0.9999235613811939,
+    "false_positive_rate": 0.0007888923950773115,
+    "false_negative_rate": 0.0008592743037925243,
+    "confusion_matrix": [
+      [
+        18999,
+        15
+      ],
+      [
+        22,
+        25581
+      ]
+    ],
+    "true_negatives": 18999,
+    "false_positives": 15,
+    "false_negatives": 22,
+    "true_positives": 25581,
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.998843383628621,
+        "recall": 0.9992111076049227,
+        "f1-score": 0.999027211778625,
+        "support": 19014.0
+      },
+      "ATTACK": {
+        "precision": 0.9994139709329583,
+        "recall": 0.9991407256962075,
+        "f1-score": 0.9992773296353444,
+        "support": 25603.0
+      },
+      "accuracy": 0.9991707196808391,
+      "macro avg": {
+        "precision": 0.9991286772807897,
+        "recall": 0.9991759166505652,
+        "f1-score": 0.9991522707069846,
+        "support": 44617.0
+      },
+      "weighted avg": {
+        "precision": 0.9991708092007784,
+        "recall": 0.9991707196808391,
+        "f1-score": 0.9991707393014434,
+        "support": 44617.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      BENIGN     0.9988    0.9992    0.9990     19014\n      ATTACK     0.9994    0.9991    0.9993     25603\n\n    accuracy                         0.9992     44617\n   macro avg     0.9991    0.9992    0.9992     44617\nweighted avg     0.9992    0.9992    0.9992     44617\n",
+    "notes": [],
+    "threshold": 0.5,
+    "inference": {
+      "device": "cpu",
+      "batch_records": 44617,
+      "batch_ms_per_record": 0.0007539256342169692,
+      "single_record_samples": 200,
+      "single_ms_per_record": 0.5705979996128008
+    }
+  },
+  "summary": {
+    "accuracy": 0.9991707196808391,
+    "precision": 0.9994139709329583,
+    "recall": 0.9991407256962075,
+    "f1": 0.9992773296353444,
+    "loss": 0.004109903336387206
+  },
+  "dataset": {
+    "evaluation_set": "data/processed/global_test.csv",
+    "kind": "held-out global test split created in Phase 2 before data was distributed; never used for local training or for fitting the preprocessor",
+    "rows": 44617,
+    "class_counts": {
+      "BENIGN": 19014,
+      "ATTACK": 25603
+    },
+    "num_features": 79,
+    "source_name": "cicids2017",
+    "partition_strategy": "non_iid",
+    "client_training_data_used": false
+  },
+  "consistency_with_training_history": null,
+  "client_test_metrics": {
+    "college_a": {
+      "display_name": "College A",
+      "accuracy": 0.9991262560069899,
+      "precision": 0.9989577905158937,
+      "recall": 0.9984375,
+      "f1": 0.9986975774941391,
+      "loss": 0.005289582803451399,
+      "roc_auc": 0.9999668700690335,
+      "balanced_accuracy": 0.9989557651216305,
+      "false_positive_rate": 0.0005259697567389875,
+      "false_negative_rate": 0.0015625,
+      "true_negatives": 7601,
+      "false_positives": 4,
+      "false_negatives": 6,
+      "true_positives": 3834,
+      "num_samples": 11445
+    },
+    "college_b": {
+      "display_name": "College B",
+      "accuracy": 0.9993629220641325,
+      "precision": 0.9997868712702472,
+      "recall": 0.9993608862377503,
+      "f1": 0.9995738333688472,
+      "loss": 0.0036802079174669488,
+      "roc_auc": 0.9997884110119604,
+      "balanced_accuracy": 0.9993649193494178,
+      "false_positive_rate": 0.0006310475389145982,
+      "false_negative_rate": 0.0006391137622496804,
+      "true_negatives": 4751,
+      "false_positives": 3,
+      "false_negatives": 9,
+      "true_positives": 14073,
+      "num_samples": 18836
+    },
+    "org_c": {
+      "display_name": "Organization C",
+      "accuracy": 0.9989536830357143,
+      "precision": 0.9989586045300703,
+      "recall": 0.9990886603306861,
+      "f1": 0.9990236281976177,
+      "loss": 0.0037326929169389333,
+      "roc_auc": 0.9999966156109736,
+      "balanced_accuracy": 0.9989432783246217,
+      "false_positive_rate": 0.0012021036814425245,
+      "false_negative_rate": 0.0009113396693138915,
+      "true_negatives": 6647,
+      "false_positives": 8,
+      "false_negatives": 7,
+      "true_positives": 7674,
+      "num_samples": 14336
+    }
+  },
+  "files": {
+    "confusion_matrix": "reports/federated/global_mlp_confusion_matrix.png",
+    "json": "reports/federated/global_mlp_evaluation.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,167 @@
+{
+  "model_version": 1,
+  "model_type": "mlp",
+  "architecture": {
+    "architecture": "mlp_binary_logit",
+    "input_dim": 19,
+    "hidden_dims": [
+      128,
+      64,
+      32
+    ],
+    "dropout": 0.2,
+    "output_dim": 1
+  },
+  "input_dim": 19,
+  "num_features": 19,
+  "feature_names": [
+    "Destination Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "FIN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count"
+  ],
+  "class_names": [
+    "BENIGN",
+    "ATTACK"
+  ],
+  "label_encoding": {
+    "0": "BENIGN",
+    "1": "ATTACK"
+  },
+  "output": "one logit per record; P(ATTACK) = sigmoid(logit)",
+  "parameter_names": [
+    "network.0.weight",
+    "network.0.bias",
+    "network.3.weight",
+    "network.3.bias",
+    "network.6.weight",
+    "network.6.bias",
+    "network.9.weight",
+    "network.9.bias"
+  ],
+  "parameter_shapes": [
+    [
+      128,
+      19
+    ],
+    [
+      128
+    ],
+    [
+      64,
+      128
+    ],
+    [
+      64
+    ],
+    [
+      32,
+      64
+    ],
+    [
+      32
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1
+    ]
+  ],
+  "num_parameters": 12929,
+  "training_config": {
+    "num_rounds": 3,
+    "local_epochs": 1,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "use_pos_weight": true,
+    "random_seed": 42
+  },
+  "dataset_info": {
+    "source_name": "synthetic",
+    "partition_strategy": "non_iid",
+    "random_seed": 42,
+    "num_features": 19,
+    "global_test_rows": 1200,
+    "clients": {
+      "college_a": {
+        "display_name": "College A",
+        "train_rows": 1560,
+        "test_rows": 390,
+        "train_classes": {
+          "benign": 1344,
+          "attack": 216
+        },
+        "test_classes": {
+          "benign": 336,
+          "attack": 54
+        }
+      },
+      "college_b": {
+        "display_name": "College B",
+        "train_rows": 1632,
+        "test_rows": 408,
+        "train_classes": {
+          "benign": 840,
+          "attack": 792
+        },
+        "test_classes": {
+          "benign": 210,
+          "attack": 198
+        }
+      },
+      "org_c": {
+        "display_name": "Organization C",
+        "train_rows": 1608,
+        "test_rows": 402,
+        "train_classes": {
+          "benign": 1176,
+          "attack": 432
+        },
+        "test_classes": {
+          "benign": 294,
+          "attack": 108
+        }
+      }
+    }
+  },
+  "extra": {
+    "role": "global_model_fedavg",
+    "federated": {
+      "run_id": "fed_20261230_165148",
+      "strategy": "fedavg",
+      "client_ids": [
+        "college_a",
+        "college_b",
+        "org_c"
+      ],
+      "rounds_aggregated": [
+        1,
+        2,
+        3
+      ],
+      "rounds_skipped": []
+    },
+    "model_signature": "8e4cffaf4b353c23"
+  },
+  "torch_version": "2.3.1+cpu",
+  "saved_at": "2026-12-30T11:21:58.581017+00:00",
+  "model_file": "global_mlp.pt"
+}

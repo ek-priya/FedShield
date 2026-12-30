@@ -1,0 +1,113 @@
+{
+  "status": "completed",
+  "evaluated_at": "2026-12-30T11:22:00.742504+00:00",
+  "model_path": "models/global/experiments/exp_20261230_165148_8a45/global_mlp.pt",
+  "model_signature": "8e4cffaf4b353c23",
+  "threshold": 0.5,
+  "metrics": {
+    "task": "binary",
+    "num_samples": 1200,
+    "class_names": [
+      "BENIGN",
+      "ATTACK"
+    ],
+    "class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "accuracy": 0.9608333333333333,
+    "precision": 0.9195710455764075,
+    "recall": 0.9527777777777777,
+    "f1": 0.9358799454297408,
+    "loss": 0.1586764861201786,
+    "balanced_accuracy": 0.958531746031746,
+    "roc_auc": 0.9773015873015872,
+    "false_positive_rate": 0.03571428571428571,
+    "false_negative_rate": 0.04722222222222222,
+    "confusion_matrix": [
+      [
+        810,
+        30
+      ],
+      [
+        17,
+        343
+      ]
+    ],
+    "true_negatives": 810,
+    "false_positives": 30,
+    "false_negatives": 17,
+    "true_positives": 343,
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.9794437726723095,
+        "recall": 0.9642857142857143,
+        "f1-score": 0.9718056388722256,
+        "support": 840.0
+      },
+      "ATTACK": {
+        "precision": 0.9195710455764075,
+        "recall": 0.9527777777777777,
+        "f1-score": 0.9358799454297408,
+        "support": 360.0
+      },
+      "accuracy": 0.9608333333333333,
+      "macro avg": {
+        "precision": 0.9495074091243585,
+        "recall": 0.958531746031746,
+        "f1-score": 0.9538427921509832,
+        "support": 1200.0
+      },
+      "weighted avg": {
+        "precision": 0.961481954543539,
+        "recall": 0.9608333333333333,
+        "f1-score": 0.9610279308394801,
+        "support": 1200.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      BENIGN     0.9794    0.9643    0.9718       840\n      ATTACK     0.9196    0.9528    0.9359       360\n\n    accuracy                         0.9608      1200\n   macro avg     0.9495    0.9585    0.9538      1200\nweighted avg     0.9615    0.9608    0.9610      1200\n",
+    "notes": [],
+    "threshold": 0.5,
+    "inference": {
+      "device": "cpu",
+      "batch_records": 1200,
+      "batch_ms_per_record": 0.009961499987790981,
+      "single_record_samples": 200,
+      "single_ms_per_record": 0.313554999884218
+    }
+  },
+  "summary": {
+    "accuracy": 0.9608333333333333,
+    "precision": 0.9195710455764075,
+    "recall": 0.9527777777777777,
+    "f1": 0.9358799454297408,
+    "loss": 0.1586764861201786
+  },
+  "dataset": {
+    "evaluation_set": "data/processed/global_test.csv",
+    "kind": "held-out global test split created in Phase 2 before data was distributed; never used for local training or for fitting the preprocessor",
+    "rows": 1200,
+    "class_counts": {
+      "BENIGN": 840,
+      "ATTACK": 360
+    },
+    "num_features": 19,
+    "source_name": "synthetic",
+    "partition_strategy": "non_iid",
+    "client_training_data_used": false
+  },
+  "consistency_with_training_history": {
+    "compared": true,
+    "round": 3,
+    "max_abs_difference": 0.0,
+    "confusion_matrix_equal": true,
+    "matches": true
+  },
+  "client_test_metrics": null,
+  "files": {
+    "confusion_matrix": "reports/experiments/exp_20261230_165148_8a45/final_global_confusion_matrix.png",
+    "training_rounds": "reports/experiments/exp_20261230_165148_8a45/final_global_training_rounds.png",
+    "json": "reports/experiments/exp_20261230_165148_8a45/final_global_evaluation.json"
+  },
+  "warnings": []
+}

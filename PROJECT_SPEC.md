@@ -365,3 +365,19 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
 - Outputs: models/global/global_mlp.pt (+ _metadata.json), models/global/federated_history.json (written only
   on success), logs/federated/<run_id>/{run_config.json, history.json, server.log, client_<id>.log}.
 - Only one dataset can be "prepared" at a time (dataset_manager build overwrites data/clients/*).
+
+## 19. Phase 6 Addendum (integration)
+
+- Files: scripts/run_federated_training.py, federated_learning/experiment_manager.py, federated_learning/evaluation.py.
+  training_manager.py (Phase 5) is reused unchanged and is still the only code that starts Flower.
+- Experiments: reports/experiments/<experiment_id>/{experiment.json, federated_history.json,
+  final_global_evaluation.json, final_global_confusion_matrix.png, final_global_training_rounds.png}.
+  experiment_id = exp_YYYYMMDD_HHMMSS_<4 hex>; the folder is created with exist_ok=False, so records are never overwritten.
+- Per-experiment model: models/global/experiments/<experiment_id>/global_mlp.pt (+ _metadata.json).
+  The newest successful model is optionally copied to models/global/global_mlp.pt ("promoted").
+- Final evaluation set: data/processed/global_test.csv (held-out split created in Phase 2 before data was
+  distributed; never used for local training or for fitting the preprocessor).
+- experiment_manager.run_experiment() is the single entry point for the future Streamlit page; it returns the
+  JSON-serializable experiment record and never raises on training failure (status == "failed").
+- The deep data check reads client files inside the coordinator process. This is a one-laptop simulation
+  convenience; only counts are kept. Disable it with --no-deep-check.

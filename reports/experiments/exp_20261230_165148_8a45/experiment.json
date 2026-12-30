@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "experiment_id": "exp_20261230_165148_8a45",
+  "name": null,
+  "notes": null,
+  "status": "completed",
+  "phase": "done",
+  "created_at": "2026-12-30T11:21:48.304242+00:00",
+  "updated_at": "2026-12-30T11:22:01.569697+00:00",
+  "started_at": "2026-12-30T11:21:48.304242+00:00",
+  "completed_at": "2026-12-30T11:22:01.569697+00:00",
+  "duration_seconds": 13.27,
+  "dataset": {
+    "selection": "synthetic",
+    "source_name": "synthetic",
+    "partition_strategy": "non_iid",
+    "data_random_seed": 42,
+    "test_size": 0.2,
+    "num_features": 19,
+    "global_test_rows": 1200,
+    "prepared_by_this_experiment": true,
+    "clients": {
+      "college_a": {
+        "display_name": "College A",
+        "train_rows": 1560,
+        "benign": 1344,
+        "attack": 216
+      },
+      "college_b": {
+        "display_name": "College B",
+        "train_rows": 1632,
+        "benign": 840,
+        "attack": 792
+      },
+      "org_c": {
+        "display_name": "Organization C",
+        "train_rows": 1608,
+        "benign": 1176,
+        "attack": 432
+      }
+    }
+  },
+  "requested_config": {
+    "prepare": true,
+    "num_rounds": 3,
+    "local_epochs": 1,
+    "threshold": 0.5,
+    "promote": true,
+    "deep_check": true,
+    "client_tests": false
+  },
+  "num_clients": 3,
+  "rounds_requested": 3,
+  "rounds_completed": 3,
+  "training_config": {
+    "strategy": "fedavg",
+    "client_ids": [
+      "college_a",
+      "college_b",
+      "org_c"
+    ],
+    "num_rounds": 3,
+    "local_epochs": 1,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "use_pos_weight": true,
+    "hidden_dims": [
+      128,
+      64,
+      32
+    ],
+    "dropout": 0.2,
+    "random_seed": 42,
+    "validation_fraction": 0.1,
+    "min_successful_clients": 3,
+    "threshold": 0.5
+  },
+  "rounds_table": [
+    {
+      "round": 0,
+      "aggregated": null,
+      "accuracy": 0.3,
+      "precision": 0.3,
+      "recall": 1.0,
+      "f1": 0.46153846153846156,
+      "loss": 0.7157604986282,
+      "roc_auc": 0.4819824735449736,
+      "false_positive_rate": 1.0,
+      "false_negative_rate": 0.0
+    },
+    {
+      "round": 1,
+      "aggregated": true,
+      "clients_fit": 3,
+      "total_training_examples": 4319,
+      "global_update_l2_norm": 1.2355568175280165,
+      "fedavg_check_max_abs_diff": 2.305039542571663e-08,
+      "accuracy": 0.7341666666666666,
+      "precision": 0.5310136157337367,
+      "recall": 0.975,
+      "f1": 0.6875612144955926,
+      "loss": 0.5962220935577887,
+      "roc_auc": 0.9677414021164021,
+      "false_positive_rate": 0.36904761904761907,
+      "false_negative_rate": 0.025
+    },
+    {
+      "round": 2,
+      "aggregated": true,
+      "clients_fit": 3,
+      "total_training_examples": 4319,
+      "global_update_l2_norm": 1.4551252644253327,
+      "fedavg_check_max_abs_diff": 2.3916380958999284e-08,
+      "accuracy": 0.9433333333333334,
+      "precision": 0.8631840796019901,
+      "recall": 0.9638888888888889,
+      "f1": 0.910761154855643,
+      "loss": 0.3346979375562704,
+      "roc_auc": 0.9756283068783068,
+      "false_positive_rate": 0.06547619047619048,
+      "false_negative_rate": 0.03611111111111111
+    },
+    {
+      "round": 3,
+      "aggregated": true,
+      "clients_fit": 3,
+      "total_training_examples": 4319,
+      "global_update_l2_norm": 1.2022059626062094,
+      "fedavg_check_max_abs_diff": 2.454430672593766e-08,
+      "accuracy": 0.9608333333333333,
+      "precision": 0.9195710455764075,
+      "recall": 0.9527777777777777,
+      "f1": 0.9358799454297408,
+      "loss": 0.1586764861201786,
+      "roc_auc": 0.9773015873015872,
+      "false_positive_rate": 0.03571428571428571,
+      "false_negative_rate": 0.04722222222222222
+    }
+  ],
+  "client_table": [
+    {
+      "round": 1,
+      "client_id": "college_a",
+      "display_name": "College A",
+      "num_examples": 1404,
+      "aggregation_weight": 0.3250752489002084,
+      "train_loss": 1.106153516348271,
+      "update_l2_norm": 1.2185232598430769,
+      "validation_loss": 0.6478637456893921,
+      "validation_accuracy": 0.6474358974358975,
+      "validation_f1": 0.4329896907216495
+    },
+    {
+      "round": 1,
+      "client_id": "college_b",
+      "display_name": "College B",
+      "num_examples": 1468,
+      "aggregation_weight": 0.33989349386432044,
+      "train_loss": 0.6457431860450827,
+      "update_l2_norm": 1.391255224554636,
+      "validation_loss": 0.544292151927948,
+      "validation_accuracy": 0.8353658536585366,
+      "validation_f1": 0.850828729281768
+    },
+    {
+      "round": 1,
+      "client_id": "org_c",
+      "display_name": "Organization C",
+      "num_examples": 1447,
+      "aggregation_weight": 0.33503125723547117,
+      "train_loss": 0.9172926161234842,
+      "update_l2_norm": 1.3809189622785705,
+      "validation_loss": 0.5994213223457336,
+      "validation_accuracy": 0.7267080745341615,
+      "validation_f1": 0.65625
+    },
+    {
+      "round": 2,
+      "client_id": "college_a",
+      "display_name": "College A",
+      "num_examples": 1404,
+      "aggregation_weight": 0.3250752489002084,
+      "train_loss": 0.7349392467754179,
+      "update_l2_norm": 1.3834414641436998,
+      "validation_loss": 0.39109793305397034,
+      "validation_accuracy": 0.9358974358974359,
+      "validation_f1": 0.8
+    },
+    {
+      "round": 2,
+      "client_id": "college_b",
+      "display_name": "College B",
+      "num_examples": 1468,
+      "aggregation_weight": 0.33989349386432044,
+      "train_loss": 0.43913673810478127,
+      "update_l2_norm": 1.5306174761994085,
+      "validation_loss": 0.31040433049201965,
+      "validation_accuracy": 0.9146341463414634,
+      "validation_f1": 0.9135802469135802
+    },
+    {
+      "round": 2,
+      "client_id": "org_c",
+      "display_name": "Organization C",
+      "num_examples": 1447,
+      "aggregation_weight": 0.33503125723547117,
+      "train_loss": 0.6024912226051813,
+      "update_l2_norm": 1.5799996593296373,
+      "validation_loss": 0.32847943902015686,
+      "validation_accuracy": 0.9565217391304348,
+      "validation_f1": 0.9213483146067416
+    },
+    {
+      "round": 3,
+      "client_id": "college_a",
+      "display_name": "College A",
+      "num_examples": 1404,
+      "aggregation_weight": 0.3250752489002084,
+      "train_loss": 0.4149692219037276,
+      "update_l2_norm": 1.1556375137095671,
+      "validation_loss": 0.1714041829109192,
+      "validation_accuracy": 0.9615384615384616,
+      "validation_f1": 0.8695652173913043
+    },
+    {
+      "round": 3,
+      "client_id": "college_b",
+      "display_name": "College B",
+      "num_examples": 1468,
+      "aggregation_weight": 0.33989349386432044,
+      "train_loss": 0.250901495931259,
+      "update_l2_norm": 1.224991300463337,
+      "validation_loss": 0.2073889970779419,
+      "validation_accuracy": 0.9329268292682927,
+      "validation_f1": 0.9290322580645162
+    },
+    {
+      "round": 3,
+      "client_id": "org_c",
+      "display_name": "Organization C",
+      "num_examples": 1447,
+      "aggregation_weight": 0.33503125723547117,
+      "train_loss": 0.29763588862288964,
+      "update_l2_norm": 1.3810649521506515,
+      "validation_loss": 0.13936908543109894,
+      "validation_accuracy": 0.9751552795031055,
+      "validation_f1": 0.9523809523809523
+    }
+  ],
+  "model": {
+    "path": "models/global/experiments/exp_20261230_165148_8a45/global_mlp.pt",
+    "metadata_path": "models/global/experiments/exp_20261230_165148_8a45/global_mlp_metadata.json",
+    "promoted_path": "models/global/global_mlp.pt",
+    "architecture": {
+      "architecture": "mlp_binary_logit",
+      "input_dim": 19,
+      "hidden_dims": [
+        128,
+        64,
+        32
+      ],
+      "dropout": 0.2,
+      "output_dim": 1
+    },
+    "num_parameters": 12929,
+    "input_dim": 19,
+    "feature_names": [
+      "Destination Port",
+      "Protocol",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Mean",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "SYN Flag Count",
+      "ACK Flag Count",
+      "FIN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count"
+    ],
+    "signature": "8e4cffaf4b353c23"
+  },
+  "final_evaluation": {
+    "status": "completed",
+    "evaluated_at": "2026-12-30T11:22:00.742504+00:00",
+    "model_path": "models/global/experiments/exp_20261230_165148_8a45/global_mlp.pt",
+    "model_signature": "8e4cffaf4b353c23",
+    "threshold": 0.5,
+    "metrics": {
+      "task": "binary",
+      "num_samples": 1200,
+      "class_names": [
+        "BENIGN",
+        "ATTACK"
+      ],
+      "class_counts": {
+        "BENIGN": 840,
+        "ATTACK": 360
+      },
+      "accuracy": 0.9608333333333333,
+      "precision": 0.9195710455764075,
+      "recall": 0.9527777777777777,
+      "f1": 0.9358799454297408,
+      "loss": 0.1586764861201786,
+      "balanced_accuracy": 0.958531746031746,
+      "roc_auc": 0.9773015873015872,
+      "false_positive_rate": 0.03571428571428571,
+      "false_negative_rate": 0.04722222222222222,
+      "confusion_matrix": [
+        [
+          810,
+          30
+        ],
+        [
+          17,
+          343
+        ]
+      ],
+      "true_negatives": 810,
+      "false_positives": 30,
+      "false_negatives": 17,
+      "true_positives": 343,
+      "classification_report": {
+        "BENIGN": {
+          "precision": 0.9794437726723095,
+          "recall": 0.9642857142857143,
+          "f1-score": 0.9718056388722256,
+          "support": 840.0
+        },
+        "ATTACK": {
+          "precision": 0.9195710455764075,
+          "recall": 0.9527777777777777,
+          "f1-score": 0.9358799454297408,
+          "support": 360.0
+        },
+        "accuracy": 0.9608333333333333,
+        "macro avg": {
+          "precision": 0.9495074091243585,
+          "recall": 0.958531746031746,
+          "f1-score": 0.9538427921509832,
+          "support": 1200.0
+        },
+        "weighted avg": {
+          "precision": 0.961481954543539,
+          "recall": 0.9608333333333333,
+          "f1-score": 0.9610279308394801,
+          "support": 1200.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n      BENIGN     0.9794    0.9643    0.9718       840\n      ATTACK     0.9196    0.9528    0.9359       360\n\n    accuracy                         0.9608      1200\n   macro avg     0.9495    0.9585    0.9538      1200\nweighted avg     0.9615    0.9608    0.9610      1200\n",
+      "notes": [],
+      "threshold": 0.5,
+      "inference": {
+        "device": "cpu",
+        "batch_records": 1200,
+        "batch_ms_per_record": 0.009961499987790981,
+        "single_record_samples": 200,
+        "single_ms_per_record": 0.313554999884218
+      }
+    },
+    "summary": {
+      "accuracy": 0.9608333333333333,
+      "precision": 0.9195710455764075,
+      "recall": 0.9527777777777777,
+      "f1": 0.9358799454297408,
+      "loss": 0.1586764861201786
+    },
+    "dataset": {
+      "evaluation_set": "data/processed/global_test.csv",
+      "kind": "held-out global test split created in Phase 2 before data was distributed; never used for local training or for fitting the preprocessor",
+      "rows": 1200,
+      "class_counts": {
+        "BENIGN": 840,
+        "ATTACK": 360
+      },
+      "num_features": 19,
+      "source_name": "synthetic",
+      "partition_strategy": "non_iid",
+      "client_training_data_used": false
+    },
+    "consistency_with_training_history": {
+      "compared": true,
+      "round": 3,
+      "max_abs_difference": 0.0,
+      "confusion_matrix_equal": true,
+      "matches": true
+    },
+    "client_test_metrics": null,
+    "files": {
+      "confusion_matrix": "reports/experiments/exp_20261230_165148_8a45/final_global_confusion_matrix.png",
+      "training_rounds": "reports/experiments/exp_20261230_165148_8a45/final_global_training_rounds.png",
+      "json": "reports/experiments/exp_20261230_165148_8a45/final_global_evaluation.json"
+    },
+    "warnings": []
+  },
+  "warnings": [],
+  "error": null,
+  "validation": {
+    "identical_feature_order": true,
+    "input_dim": 19,
+    "deep_check": {
+      "ok": true,
+      "problems": [],
+      "clients": {
+        "college_a": {
+          "train_rows": 1560,
+          "fit_rows": 1404,
+          "validation_rows": 156,
+          "test_rows": 390,
+          "num_features": 19,
+          "all_values_finite": true,
+          "labels_binary": true,
+          "train_test_overlap_rows": 0,
+          "global_test_overlap_rows": 0
+        },
+        "college_b": {
+          "train_rows": 1632,
+          "fit_rows": 1468,
+          "validation_rows": 164,
+          "test_rows": 408,
+          "num_features": 19,
+          "all_values_finite": true,
+          "labels_binary": true,
+          "train_test_overlap_rows": 0,
+          "global_test_overlap_rows": 0
+        },
+        "org_c": {
+          "train_rows": 1608,
+          "fit_rows": 1447,
+          "validation_rows": 161,
+          "test_rows": 402,
+          "num_features": 19,
+          "all_values_finite": true,
+          "labels_binary": true,
+          "train_test_overlap_rows": 0,
+          "global_test_overlap_rows": 0
+        }
+      }
+    }
+  },
+  "environment": {
+    "python": "3.11.18",
+    "os": "Windows-10-10.0.26300-SP0",
+    "flwr": "1.9.0",
+    "torch": "2.3.1+cpu"
+  },
+  "federated_run_id": "fed_20261230_165148",
+  "server_address": "127.0.0.1:8080",
+  "initial_global_evaluation": {
+    "accuracy": 0.3,
+    "precision": 0.3,
+    "recall": 1.0,
+    "f1": 0.46153846153846156,
+    "loss": 0.7157604986282,
+    "roc_auc": 0.4819824735449736,
+    "balanced_accuracy": 0.5,
+    "false_positive_rate": 1.0,
+    "false_negative_rate": 0.0,
+    "true_negatives": 0,
+    "false_positives": 840,
+    "false_negatives": 0,
+    "true_positives": 360,
+    "num_samples": 1200
+  },
+  "run_logs": {
+    "server": "logs/federated/fed_20261230_165148/server.log",
+    "college_a": "logs/federated/fed_20261230_165148/client_college_a.log",
+    "college_b": "logs/federated/fed_20261230_165148/client_college_b.log",
+    "org_c": "logs/federated/fed_20261230_165148/client_org_c.log"
+  },
+  "exit_codes": {
+    "server": 0,
+    "college_a": 0,
+    "college_b": 0,
+    "org_c": 0
+  },
+  "federated_duration_seconds": 12.14,
+  "history_file": "reports/experiments/exp_20261230_165148_8a45/federated_history.json"
+}
