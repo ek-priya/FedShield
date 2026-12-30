@@ -1,0 +1,24 @@
+2026-12-30 23:41:32,314 ERROR fedshield.app: Page 'Conventional ML' failed while rendering
+Traceback (most recent call last):
+  File "C:\Users\keert\Desktop\FedShield\app.py", line 191, in render_page
+    render()
+  File "C:\Users\keert\Desktop\FedShield\frontend\conventional_ml.py", line 142, in render_page
+    _feature_importance(model_id, info["name"])
+  File "C:\Users\keert\Desktop\FedShield\frontend\conventional_ml.py", line 72, in _feature_importance
+    st.image(str(image), caption="Feature importance saved during training", use_container_width=True)
+  File "C:\Users\keert\miniconda3\envs\fedshield-fl\Lib\site-packages\streamlit\runtime\metrics_util.py", line 408, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ImageMixin.image() got an unexpected keyword argument 'use_container_width'
+2026-12-30 23:41:51,344 ERROR fedshield.app: Page 'Conventional ML' failed while rendering
+Traceback (most recent call last):
+  File "C:\Users\keert\Desktop\FedShield\app.py", line 191, in render_page
+    render()
+  File "C:\Users\keert\Desktop\FedShield\frontend\conventional_ml.py", line 142, in render_page
+    _feature_importance(model_id, info["name"])
+  File "C:\Users\keert\Desktop\FedShield\frontend\conventional_ml.py", line 72, in _feature_importance
+    st.image(str(image), caption="Feature importance saved during training", use_container_width=True)
+  File "C:\Users\keert\miniconda3\envs\fedshield-fl\Lib\site-packages\streamlit\runtime\metrics_util.py", line 408, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ImageMixin.image() got an unexpected keyword argument 'use_container_width'

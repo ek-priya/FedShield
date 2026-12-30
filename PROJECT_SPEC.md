@@ -405,3 +405,13 @@ All primary keys are `INTEGER PRIMARY KEY AUTOINCREMENT`. Foreign keys enabled
 - Detection = offline analysis of supplied records. Rows are never stored; only label, confidence, org, experiment.
 - Alert severity (alert_service): CRITICAL >= 0.99, HIGH >= 0.90, MEDIUM >= 0.75, else LOW, from the model's attack
   confidence only (configurable). Benign detections never raise alerts.
+
+  ## 22. Phase 10 Addendum (main application)
+  
+- Entry point: `python -m streamlit run app.py` from the project root. app.py is the only file that calls st.set_page_config.
+- Navigation: sidebar st.radio (key "fs_page") over a registry of 8 pages -> frontend.<module>.render_page(), imported lazily
+  per page so one broken page cannot take down the others.
+- Startup: ensure_directories(), database.ensure_database() (every rerun, cheap), organization_service.ensure_default_organizations()
+  (once per session). Failure shows a redacted message and a Retry button; nothing is rendered until it succeeds.
+- Programmatic navigation: set st.session_state["fs_goto"] = "<page label>" then st.rerun().
+- Logs: logs/fedshield_app.log (rotating). Users never see tracebacks or local paths.
